@@ -1,3 +1,8 @@
+0-PI-AGENT-SUGGESTION-AUDIT.md
 /dist/
 /.venv/
 /.idea/
+/docs/v1/
+/outgoing/
+/__pycache__/
+/dist/
