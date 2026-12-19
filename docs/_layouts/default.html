@@ -1,41 +1,45 @@
-﻿<!DOCTYPE html>  
-<html lang="{{ site.lang | default: 'en-US' }}">  
-  <head>  
-    <meta charset="UTF-8">  
-    <meta name="viewport" content="width=device-width, initial-scale=1">  
-    <title>{{ page.title | default: site.title }}</title>  
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">  
-  </head>  
-  <body>  
-    <section class="page-header">  
-      <h1 class="project-name">{{ site.title }}</h1>  
-      <h2 class="project-tagline">{{ site.description }}</h2>  
-      <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>  
-    </section>  
-  
-    <section class="main-content">  
-      {{ content }}  
-      <footer class="site-footer">  
-        <span class="site-footer-owner">  
-          <a href="{{ site.github.repository_url }}">{{ site.github.repository_name }}</a>  
-        </span>  
-      </footer>  
-    </section>  
-  
-    <script type="module">  
-      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';  
-      mermaid.initialize({ startOnLoad: false, theme: 'default' });  
-  
-      // Convert Jekyll-rendered mermaid code blocks into mermaid divs  
-      document.querySelectorAll('pre > code.language-mermaid').forEach((el) => {  
-        const pre = el.parentElement;  
-        const div = document.createElement('div');  
-        div.className = 'mermaid';  
-        div.textContent = el.textContent;  
-        pre.replaceWith(div);  
-      });  
-  
-      await mermaid.run({ querySelector: '.mermaid' });  
-    </script>  
-  </body>  
-</html>  
+<!doctype html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title }} · {{ site.title }}</title><meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head><body>
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><a class="brand" href="{{ '/' | relative_url }}">Yakuza C2 Docs</a><span class="topbar-sub">{{ page.title | default: site.title }}</span></header>
+<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<div class="nav-caption">Documentation</div>
+<a class="nav-link {% if page.url == '/' %}active{% endif %}" href="{{ '/' | relative_url }}">Wiki Pages</a>
+<a class="nav-link {% if page.url contains 'Home.html' %}active{% endif %}" href="{{ '/Home.html' | relative_url }}">Home</a>
+<div class="nav-group">Overview</div>
+<a class="nav-link {% if page.url contains 'Getting-Started' %}active{% endif %}" href="{{ '/Getting-Started-%26-Deployment.html' | relative_url }}">Getting Started &amp; Deployment</a>
+<a class="nav-link {% if page.url contains 'Architecture-' %}active{% endif %}" href="{{ '/Architecture-%26-Communication-Protocol.html' | relative_url }}">Architecture &amp; Communication Protocol</a>
+<div class="nav-group">C2 Server</div>
+<a class="nav-link {% if page.url contains 'Windows-Server' %}active{% endif %}" href="{{ '/Windows-Server-%28c2_server.py%29.html' | relative_url }}">Windows Server</a>
+<a class="nav-link {% if page.url contains 'Linux-Server' %}active{% endif %}" href="{{ '/Linux-Server-%28c2_server_linux.py%29.html' | relative_url }}">Linux Server</a>
+<a class="nav-link {% if page.url contains 'Operator-Console' %}active{% endif %}" href="{{ '/Operator-Console-%26-Session-Management.html' | relative_url }}">Operator Console &amp; Sessions</a>
+<div class="nav-group">Clients</div>
+<a class="nav-link {% if page.url contains 'Windows-Client' %}active{% endif %}" href="{{ '/Windows-Client-%28win_client.py%29.html' | relative_url }}">Windows Client</a>
+<a class="nav-link {% if page.url contains 'Linux-Clients' %}active{% endif %}" href="{{ '/Linux-Clients-%28GUI-%26-Headless%29.html' | relative_url }}">Linux Clients</a>
+<a class="nav-link {% if page.url contains 'Client-Commands' %}active{% endif %}" href="{{ '/Client-Commands-%26-Capabilities.html' | relative_url }}">Client Commands &amp; Capabilities</a>
+<div class="nav-group">Infrastructure</div>
+<a class="nav-link {% if page.url contains 'Configuration-' %}active{% endif %}" href="{{ '/Configuration-%28settings.py%29.html' | relative_url }}">Configuration</a>
+<a class="nav-link {% if page.url contains 'Encryption-' %}active{% endif %}" href="{{ '/Encryption-%28encryption.py%29.html' | relative_url }}">Encryption</a>
+<a class="nav-link {% if page.url contains 'Logging-' %}active{% endif %}" href="{{ '/Logging-%26-Runtime-Artifacts.html' | relative_url }}">Logging &amp; Runtime Artifacts</a>
+<div class="nav-group">Build &amp; Reference</div>
+<a class="nav-link {% if page.url contains 'Compiled-Binaries' %}active{% endif %}" href="{{ '/Compiled-Binaries-%28BuildVersions%29.html' | relative_url }}">Compiled Binaries</a>
+<a class="nav-link {% if page.url contains 'Helper-Scripts' %}active{% endif %}" href="{{ '/Helper-Scripts-%28miscs%29.html' | relative_url }}">Helper Scripts</a>
+<a class="nav-link {% if page.url contains 'Glossary' %}active{% endif %}" href="{{ '/Glossary.html' | relative_url }}">Glossary</a>
+</aside><main class="main"><div class="content-grid"><article class="article" id="article"><h1 class="page-title">{{ page.title | default: site.title }}</h1>{{ content }}</article><nav class="toc" id="toc" aria-label="Table of contents"></nav></div><footer class="site-footer">{{ site.title }} · Documentation</footer></main></div>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'default',securityLevel:'strict'});
+const article=document.getElementById('article'),toc=document.getElementById('toc');
+const heads=[...article.querySelectorAll('h2,h3')];
+const slug=s=>s.toLowerCase().trim().replace(/[`'"“”]/g,'').replace(/[^\w\- ]/g,'').replace(/\s+/g,'-');
+if(heads.length){const label=document.createElement('div');label.className='toc-title';label.textContent='On this page';toc.append(label);const seen={};heads.forEach(h=>{if(!h.id){let id=slug(h.textContent)||'section';seen[id]=(seen[id]||0)+1;h.id=seen[id]>1?id+'-'+seen[id]:id;}const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName==='H3'?'toc-h3':'toc-h2';toc.append(a);});}
+const toggle=document.getElementById('menu-toggle');toggle.addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('pre > code.language-mermaid').forEach(code=>{const pre=code.parentElement,wrap=document.createElement('section');wrap.className='mermaid-wrap';const bar=document.createElement('div');bar.className='mermaid-toolbar';const canvas=document.createElement('div');canvas.className='mermaid-canvas';const graph=document.createElement('div');graph.className='mermaid';graph.textContent=code.textContent;canvas.append(graph);wrap.append(bar,canvas);pre.replaceWith(wrap);[['＋','Zoom in'],['－','Zoom out'],['↔','Fit'],['⟲','Reset']].forEach(([txt,title])=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;b.setAttribute('aria-label',title);bar.append(b);});});
+await mermaid.run({querySelector:'.mermaid'});
+document.querySelectorAll('.mermaid-wrap').forEach(w=>{const svg=w.querySelector('svg'),buttons=w.querySelectorAll('button');if(!svg||!window.svgPanZoom)return;const pan=window.svgPanZoom(svg,{zoomEnabled:true,controlIconsEnabled:false,fit:true,center:true,minZoom:.25,maxZoom:12,zoomScaleSensitivity:.35});buttons[0].addEventListener('click',()=>pan.zoomIn());buttons[1].addEventListener('click',()=>pan.zoomOut());buttons[2].addEventListener('click',()=>{pan.fit();pan.center();});buttons[3].addEventListener('click',()=>{pan.resetZoom();pan.fit();pan.center();});});
+</script></body></html>

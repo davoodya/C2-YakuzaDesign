@@ -2,7 +2,6 @@
 layout: default
 title: "Logging & Runtime Artifacts"
 ---
-
 This page catalogs every file and directory the Yakuza C2 framework creates at runtime — on the server, on agents, and in logs. These artifacts matter for two reasons: operators need them for exfiltration and session tracking, and defenders/forensic analysts can use them as indicators of compromise.
 
 ---
@@ -63,7 +62,7 @@ Counters (`jobCount`, `clipCount`, `shoutCount`) reset to zero each time the age
 
 ### Exfiltration Note
 
-None of these files reach the server automatically. The operator must explicitly run `client upload FILENAME` for each artifact, after which it appears in `incoming/`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+None of these files reach the server automatically. The operator must explicitly run `client upload FILENAME` for each artifact, after which it appears in `incoming/`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).
 
 ---
 

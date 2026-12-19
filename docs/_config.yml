@@ -1,11 +1,15 @@
-title: Yakuza C2 Wiki  
-description: HTTP-based Command & Control framework documentation  
-theme: jekyll-theme-cayman  
+title: Yakuza C2 Documentation
+description: Technical documentation
+lang: en-US
 markdown: kramdown
-
+kramdown:
+  input: GFM
+  hard_wrap: false
 plugins:
   - jekyll-relative-links
-
 relative_links:
   enabled: true
   collections: false
+exclude:
+  - README.md
+  - LICENSE

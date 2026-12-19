@@ -2,7 +2,6 @@
 layout: default
 title: "Getting Started & Deployment"
 ---
-
 This page covers everything needed to install, configure, and run the Yakuza C2 framework — from installing dependencies to deploying agents on target hosts and building standalone executables.
 
 ---
@@ -56,7 +55,7 @@ DELAY = 3                       # Client reconnection delay in seconds
 INPUT_TIMEOUT = None            # Set to 225 for Azure/cloud keep-alive
 ```
 
-The `KEY` value must be **identical on the server and all clients** — it is compiled into `encryption.py`'s `cipher` object at import time. See [Configuration (settings.py)](Configuration-%28settings.py%29.md) for the full reference and [Encryption (encryption.py)](Encryption-%28encryption.py%29.md) for how the key is padded and used.
+The `KEY` value must be **identical on the server and all clients** — it is compiled into `encryption.py`'s `cipher` object at import time. See [Configuration (settings.py)](Configuration-%28settings.py%29.html) for the full reference and [Encryption (encryption.py)](Encryption-%28encryption.py%29.html) for how the key is padded and used.
 
 ---
 
@@ -86,7 +85,7 @@ On startup the server:
 3. Masquerades as `Apache/4.6.2 (CentOS)` in HTTP response headers
 4. Waits for client check-ins and logs each new compromise to `pwned.log`
 
-When a client first connects you will see a notification like `[+] username@hostname(192.168.1.50) has been Pwned`, and an interactive prompt appears when the active client polls for a command. See [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.md), [Linux Server (c2_server_linux.py)](Linux-Server-%28c2_server_linux.py%29.md), and [Operator Console & Session Management](Operator-Console-%26-Session-Management.md).
+When a client first connects you will see a notification like `[+] username@hostname(192.168.1.50) has been Pwned`, and an interactive prompt appears when the active client polls for a command. See [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.html), [Linux Server (c2_server_linux.py)](Linux-Server-%28c2_server_linux.py%29.html), and [Operator Console & Session Management](Operator-Console-%26-Session-Management.html).
 
 ---
 
@@ -108,7 +107,7 @@ python3 linux_client_gui.py       # Linux GUI
 python3 linux_client_headless.py  # Linux headless
 ```
 
-Each client immediately begins polling `http://C2_SERVER:PORT/book?isbn=` with its encrypted identity token and retries every `DELAY` seconds until the server responds. See [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.md) and [Linux Clients (GUI & Headless)](Linux-Clients-%28GUI-%26-Headless%29.md).
+Each client immediately begins polling `http://C2_SERVER:PORT/book?isbn=` with its encrypted identity token and retries every `DELAY` seconds until the server responds. See [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.html) and [Linux Clients (GUI & Headless)](Linux-Clients-%28GUI-%26-Headless%29.html).
 
 ---
 
@@ -157,7 +156,7 @@ docker run -v "$(pwd):/src" cdrx/pyinstaller-windows "pyinstaller --onefile win_
 docker run -v "%cd%:/src" cdrx/pyinstaller-linux "pyinstaller --onefile linux_client_headless.py"
 ```
 
-Prebuilt binaries for Version 1.0.0 (UPX and non-UPX variants, localhost-configured) ship in the `BuildVersions/` directory — see [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.md).
+Prebuilt binaries for Version 1.0.0 (UPX and non-UPX variants, localhost-configured) ship in the `BuildVersions/` directory — see [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.html).
 
 ---
 

@@ -2,7 +2,6 @@
 layout: default
 title: "Architecture & Communication Protocol"
 ---
-
 This page describes how the Yakuza C2 framework is structured internally and how the server and agents communicate over HTTP — including the polling model, endpoint layout, status-code semantics, and file-transfer flows.
 
 ---
@@ -41,7 +40,7 @@ Key design properties:
 
 - **Client-initiated only** — the server never opens connections to agents. Agents poll; the server answers. This traverses NAT and most egress firewalls.
 - **Threaded handling** — `ThreadingHTTPServer` spawns a thread per request, so multiple agents can poll concurrently.
-- **Shared-key encryption** — every payload crossing the wire is Fernet-encrypted with the `cipher` object from `encryption.py`. See [Encryption (encryption.py)](Encryption-%28encryption.py%29.md).
+- **Shared-key encryption** — every payload crossing the wire is Fernet-encrypted with the `cipher` object from `encryption.py`. See [Encryption (encryption.py)](Encryption-%28encryption.py%29.html).
 - **Traffic camouflage** — endpoints mimic a bookstore API (`/book`, `/author`, `/reviews`, `/inventory`, `/title`) and the server identifies itself as `Apache/4.6.2 (CentOS)` via the overridden `server_version` / `sys_version` attributes on `C2Handler`.
 
 ---
@@ -193,7 +192,7 @@ Four module-level globals in `c2_server.py` / `c2_server_linux.py` hold all sess
 | `pwnedId` | `int` | Monotonic counter for new registrations |
 | `cwd` | `str` | Last reported working directory of the active client (shown in the prompt) |
 
-When the active client dies or is killed (`client kill`), `get_new_client()` either resets state (if no sessions remain) or presents the operator a session list to pick a new `activeClient`. See [Operator Console & Session Management](Operator-Console-%26-Session-Management.md).
+When the active client dies or is killed (`client kill`), `get_new_client()` either resets state (if no sessions remain) or presents the operator a session list to pick a new `activeClient`. See [Operator Console & Session Management](Operator-Console-%26-Session-Management.html).
 
 ---
 

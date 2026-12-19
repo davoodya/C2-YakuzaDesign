@@ -2,7 +2,6 @@
 layout: default
 title: "Configuration (settings.py)"
 ---
-
 `settings.py` is the single source of configuration for the entire Yakuza C2 framework. Both server variants and all three clients import constants from it — changing a value here affects every component, so the file must be identical across server and agents at deployment time.
 
 ---
@@ -36,7 +35,7 @@ These constants are used by both sides and **must match** on server and all agen
 | `SHELL_LINUX` | `"/bin/bash"` | Shell spawned by `server shell` on Linux |
 | `SHELL_WINDOWS` | `"cmd.exe"` | Shell spawned by `server shell` on Windows |
 
-The route constants are deliberately themed as a bookstore API to blend with legitimate web traffic — see [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.md).
+The route constants are deliberately themed as a bookstore API to blend with legitimate web traffic — see [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.html).
 
 ---
 
@@ -76,11 +75,11 @@ INPUT_TIMEOUT = 225                 # if hosting on Azure/cloud
 
 Critical rules:
 
-- **`KEY` must be identical everywhere** — it is baked into `cipher` at import time. Mismatched keys cause `InvalidToken` decryption failures on every request. See [Encryption (encryption.py)](Encryption-%28encryption.py%29.md).
+- **`KEY` must be identical everywhere** — it is baked into `cipher` at import time. Mismatched keys cause `InvalidToken` decryption failures on every request. See [Encryption (encryption.py)](Encryption-%28encryption.py%29.html).
 - **`KEY` ≤ 32 characters** — `pad_key()` pads shorter keys to 32 chars before base64 encoding; longer keys break Fernet's key format.
 - **`ZIP_PASSWORD` must be `bytes`** — note the `b"..."` prefix; a plain string raises `TypeError` in `pyzipper`.
 - **`PORT` must match** on server bind and client connect, and be open in the firewall.
-- Rebuild compiled agents after changing `C2_SERVER`, `KEY`, or `PORT` — the values are frozen into the binary. See [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.md).
+- Rebuild compiled agents after changing `C2_SERVER`, `KEY`, or `PORT` — the values are frozen into the binary. See [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.html).
 
 ---
 

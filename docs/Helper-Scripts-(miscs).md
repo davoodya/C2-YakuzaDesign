@@ -2,7 +2,6 @@
 layout: default
 title: "Helper Scripts (miscs)"
 ---
-
 The `miscs/` directory contains four small helper scripts used during development and lab deployment of the Yakuza C2 framework. They are not part of the C2 protocol itself — they automate file copying, multi-user agent launching, and directory synchronization in the author's test environment.
 
 ---
@@ -114,4 +113,4 @@ These scripts are development/lab tooling only:
 - **Not required** for deployment — production use only needs the core `.py` files plus `settings.py`/`encryption.py`
 - Contain **hardcoded paths and usernames** from the author's environment — treat them as templates, not turnkey tools
 
-For actual deployment instructions, see [Getting Started & Deployment](Getting-Started-%26-Deployment.md); for prebuilt binaries, see [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.md).
+For actual deployment instructions, see [Getting Started & Deployment](Getting-Started-%26-Deployment.html); for prebuilt binaries, see [Compiled Binaries (BuildVersions)](Compiled-Binaries-%28BuildVersions%29.html).

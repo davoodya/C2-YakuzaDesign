@@ -2,7 +2,6 @@
 layout: default
 title: "Operator Console & Session Management"
 ---
-
 The operator console is the interactive command prompt built into both server variants (`c2_server.py` and `c2_server_linux.py`). It is not a separate process — the prompt is rendered inside `C2Handler.do_GET` while the active client polls for a command. This page explains how the prompt works, how sessions are tracked, and how to switch between compromised hosts.
 
 ---
@@ -50,7 +49,7 @@ A new agent is registered the first time its encrypted identity token arrives at
 1. Server replies `404` (registration ACK)
 2. `pwnedId` increments; `pwnedDict[pwnedId] = token`
 3. Console prints `[+] account@hostname(ip) has been Pwned`
-4. A line is appended to `pwned.log` (see [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.md))
+4. A line is appended to `pwned.log` (see [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.html))
 
 The first registered client automatically becomes `activeClient = 1`.
 
@@ -99,7 +98,7 @@ INPUT_TIMEOUT = 225        # seconds; None disables the feature
 KEEP_ALIVE_CMD = "whoami"  # dispatched automatically on timeout
 ```
 
-With `INPUT_TIMEOUT` set, the prompt uses `inputimeout()` instead of `input()`. If the operator doesn't type within the window, `TimeoutOccurred` is caught and `KEEP_ALIVE_CMD` is sent to the client — generating just enough traffic to keep the session alive. See [Configuration (settings.py)](Configuration-%28settings.py%29.md).
+With `INPUT_TIMEOUT` set, the prompt uses `inputimeout()` instead of `input()`. If the operator doesn't type within the window, `TimeoutOccurred` is caught and `KEEP_ALIVE_CMD` is sent to the client — generating just enough traffic to keep the session alive. See [Configuration (settings.py)](Configuration-%28settings.py%29.html).
 
 ---
 
@@ -122,7 +121,7 @@ Commands typed at the prompt fall into three groups:
 
 ### `client` commands (sent to agent, HTTP 200)
 
-Framework-level agent instructions — `client download`, `client upload`, `client zip`, `client unzip`, `client kill`, plus platform-specific capabilities like keylogging, screenshots, clipboard, and background jobs. Full reference: [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+Framework-level agent instructions — `client download`, `client upload`, `client zip`, `client unzip`, `client kill`, plus platform-specific capabilities like keylogging, screenshots, clipboard, and background jobs. Full reference: [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).
 
 ### Bare OS commands
 

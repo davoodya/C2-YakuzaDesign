@@ -2,8 +2,7 @@
 layout: default
 title: "Windows Server (c2_server.py)"
 ---
-
-`c2_server.py` is the Windows-hosted variant of the Yakuza C2 server. It runs a `ThreadingHTTPServer` that accepts encrypted check-ins from agents, presents an interactive operator prompt, and handles command dispatch, file transfers, and session management. It shares its entire architecture with the Linux variant — see [Linux Server (c2_server_linux.py)](Linux-Server-%28c2_server_linux.py%29.md) for the differences.
+`c2_server.py` is the Windows-hosted variant of the Yakuza C2 server. It runs a `ThreadingHTTPServer` that accepts encrypted check-ins from agents, presents an interactive operator prompt, and handles command dispatch, file transfers, and session management. It shares its entire architecture with the Linux variant — see [Linux Server (c2_server_linux.py)](Linux-Server-%28c2_server_linux.py%29.html) for the differences.
 
 ---
 
@@ -101,7 +100,7 @@ Commands typed at the operator prompt that start with `server ` are executed loc
 | `server exit` | Prints shutdown banner and calls `server.shutdown()` |
 | `server help` | Prints the full client/server command reference |
 
-Any command not starting with `server ` is encrypted and sent to the active client with HTTP `200`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md) for the `client ...` command set.
+Any command not starting with `server ` is encrypted and sent to the active client with HTTP `200`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html) for the `client ...` command set.
 
 ---
 

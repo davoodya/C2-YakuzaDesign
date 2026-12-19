@@ -2,7 +2,6 @@
 layout: default
 title: "Windows Client (win_client.py)"
 ---
-
 `win_client.py` is the full-featured Windows agent for the Yakuza C2 framework. It polls the C2 server over HTTP, executes operator commands, and supports advanced capabilities like keylogging, screenshots, clipboard theft, screen manipulation, audio playback, and background jobs.
 
 ---
@@ -125,10 +124,10 @@ jobs[jobCount].start()
 | `screenshot_N.png` | `client screenshot` |
 | `*.zip` | `client zip` |
 
-All artifacts land in the agent's current working directory and must be exfiltrated with `client upload`. See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.md).
+All artifacts land in the agent's current working directory and must be exfiltrated with `client upload`. See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.html).
 
 ---
 
 ## Dependencies
 
-Project: `cipher` from `encryption.py`; constants from `settings.py`. Third-party: `requests`, `colorama`, `pyzipper`, `pyperclip`, `pynput`, `pillow` (`ImageGrab`), `rotate-screen`, `winsound` (stdlib, Windows-only), `multiprocessing`. Install via `requirements-win.txt`. See [Getting Started & Deployment](Getting-Started-%26-Deployment.md) and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+Project: `cipher` from `encryption.py`; constants from `settings.py`. Third-party: `requests`, `colorama`, `pyzipper`, `pyperclip`, `pynput`, `pillow` (`ImageGrab`), `rotate-screen`, `winsound` (stdlib, Windows-only), `multiprocessing`. Install via `requirements-win.txt`. See [Getting Started & Deployment](Getting-Started-%26-Deployment.html) and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).

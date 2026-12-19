@@ -2,7 +2,6 @@
 layout: default
 title: "Encryption (encryption.py)"
 ---
-
 `encryption.py` is the shared cryptographic module for the entire Yakuza C2 framework. It is only 16 lines long, but every encrypted payload in the system — commands, output, filenames, file contents, identity tokens — flows through the single `cipher` object it exports.
 
 ---
@@ -104,7 +103,7 @@ zip_file.setpassword(ZIP_PASSWORD)
 - Keyed by `ZIP_PASSWORD` from `settings.py` (default `b"*--->Red_Team_Winning<---*"`) — a `bytes` value, independent of `KEY`
 - Used by `client zip`/`client unzip` on agents and `server zip`/`server unzip` on the operator host
 
-So the framework has two distinct secrets: `KEY` (Fernet, all HTTP payloads) and `ZIP_PASSWORD` (AES, archive files). See [Configuration (settings.py)](Configuration-%28settings.py%29.md).
+So the framework has two distinct secrets: `KEY` (Fernet, all HTTP payloads) and `ZIP_PASSWORD` (AES, archive files). See [Configuration (settings.py)](Configuration-%28settings.py%29.html).
 
 ---
 

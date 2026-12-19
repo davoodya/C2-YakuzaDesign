@@ -2,8 +2,7 @@
 layout: default
 title: "Linux Server (c2_server_linux.py)"
 ---
-
-`c2_server_linux.py` is the Linux-hosted variant of the Yakuza C2 server. It is functionally identical to `c2_server.py` — same `C2Handler` class, same endpoints, same operator commands — with a few Linux-oriented differences described below. For the full architectural walkthrough, see [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.md) and [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.md).
+`c2_server_linux.py` is the Linux-hosted variant of the Yakuza C2 server. It is functionally identical to `c2_server.py` — same `C2Handler` class, same endpoints, same operator commands — with a few Linux-oriented differences described below. For the full architectural walkthrough, see [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.html) and [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.html).
 
 ---
 
@@ -32,7 +31,7 @@ The two server scripts share ~95% of their code. The meaningful differences:
 | `LOG` import | Imports `LOG` explicitly from `settings.py` for the `pwned.log` path | Same |
 | Intended host | Linux operator machines / cloud VPS | Windows operator machines |
 
-Everything else — `do_GET`, `do_POST`, `do_PUT`, `handle_post_data`, `get_new_client`, the `server ...` command set, global state variables, and the startup sequence — is the same code. See [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.md) for the detailed method-by-method breakdown.
+Everything else — `do_GET`, `do_POST`, `do_PUT`, `handle_post_data`, `get_new_client`, the `server ...` command set, global state variables, and the startup sequence — is the same code. See [Windows Server (c2_server.py)](Windows-Server-%28c2_server.py%29.html) for the detailed method-by-method breakdown.
 
 ---
 
@@ -86,7 +85,7 @@ Same command set as the Windows variant — all answered with HTTP `204`:
 | `server exit` | Prints shutdown banner, calls `server.shutdown()` |
 | `server help` | Prints the full client/server command reference |
 
-Non-`server` commands are encrypted and sent to the active client with HTTP `200`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+Non-`server` commands are encrypted and sent to the active client with HTTP `200`. See [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).
 
 ---
 
@@ -127,7 +126,7 @@ python3 c2_server_linux.py
 nohup python3 c2_server_linux.py > server.out 2>&1 &
 ```
 
-Open the listening port in the firewall (`sudo ufw allow 12921/tcp` for the default `PORT`) and ensure `BIND_ADDR`/`PORT` in `settings.py` match your deployment. See [Getting Started & Deployment](Getting-Started-%26-Deployment.md).
+Open the listening port in the firewall (`sudo ufw allow 12921/tcp` for the default `PORT`) and ensure `BIND_ADDR`/`PORT` in `settings.py` match your deployment. See [Getting Started & Deployment](Getting-Started-%26-Deployment.html).
 
 ---
 

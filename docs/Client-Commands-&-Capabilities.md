@@ -2,8 +2,7 @@
 layout: default
 title: "Client Commands & Capabilities"
 ---
-
-This page is the complete reference for every command the operator can send to an agent. Commands are typed at the server prompt and dispatched to the active client — see [Operator Console & Session Management](Operator-Console-%26-Session-Management.md) for how the prompt works and [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.md) for the wire protocol.
+This page is the complete reference for every command the operator can send to an agent. Commands are typed at the server prompt and dispatched to the active client — see [Operator Console & Session Management](Operator-Console-%26-Session-Management.html) for how the prompt works and [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.html) for the wire protocol.
 
 ---
 
@@ -150,4 +149,4 @@ Commands create these files in the agent's working directory — exfiltrate them
 | `screenshot_N.png` | `client screenshot` |
 | `*.zip` | `client zip` |
 
-See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.md) for server-side artifacts (`pwned.log`, `incoming/`, `outgoing/`).
+See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.html) for server-side artifacts (`pwned.log`, `incoming/`, `outgoing/`).

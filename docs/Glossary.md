@@ -2,7 +2,6 @@
 layout: default
 title: "Glossary"
 ---
-
 Definitions of terms, variables, and code constructs used throughout the Yakuza C2 wiki. Terms are grouped by domain.
 
 ---

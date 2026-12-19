@@ -2,7 +2,6 @@
 layout: default
 title: "Compiled Binaries (BuildVersions)"
 ---
-
 The `BuildVersions/` directory ships prebuilt, ready-to-deploy binaries of the Yakuza C2 server and agents — so the framework can be dropped onto a target or operator host without installing Python or any dependencies. This page covers what's included, how the binaries were built, and their limitations.
 
 ---
@@ -25,7 +24,7 @@ BuildVersions/
         └── win_client_upx.exe        # UPX-compressed variant
 ```
 
-> **Note:** `BuildVersions/` contains binary artifacts and may not appear in source-only views of the repository. If the directory is absent from your clone, rebuild from source — see [Getting Started & Deployment](Getting-Started-%26-Deployment.md).
+> **Note:** `BuildVersions/` contains binary artifacts and may not appear in source-only views of the repository. If the directory is absent from your clone, rebuild from source — see [Getting Started & Deployment](Getting-Started-%26-Deployment.html).
 
 ---
 
@@ -39,7 +38,7 @@ All binaries are produced with **PyInstaller** in `--onefile` mode, which bundle
 | `noconsole` (Windows) | `--onefile --noconsole` | No console window — runs silently in the background |
 | `upx` | `--onefile --upx-dir=<path>` | ~40–60% smaller; slightly slower startup (decompresses at runtime); **higher AV detection rate** |
 
-The Windows build also uses the provided `win_client.spec` spec file. See [Getting Started & Deployment](Getting-Started-%26-Deployment.md) for the full build commands, including Docker-based cross-compilation.
+The Windows build also uses the provided `win_client.spec` spec file. See [Getting Started & Deployment](Getting-Started-%26-Deployment.html) for the full build commands, including Docker-based cross-compilation.
 
 ---
 
@@ -62,7 +61,7 @@ To deploy against a real server you **must rebuild** with an updated `settings.p
 pyinstaller --onefile --noconsole --name win_client win_client.py
 ```
 
-See [Configuration (settings.py)](Configuration-%28settings.py%29.md) for the pre-deployment checklist.
+See [Configuration (settings.py)](Configuration-%28settings.py%29.html) for the pre-deployment checklist.
 
 ---
 
@@ -83,7 +82,7 @@ win_client.exe             # visible console — for debugging
 win_client_noconsole.exe   # silent — for deployment
 ```
 
-No installation needed; the binaries are self-contained. On first run the agent immediately begins polling `http://<C2_SERVER>:<PORT>/book?isbn=` and registers with the server — see [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.md).
+No installation needed; the binaries are self-contained. On first run the agent immediately begins polling `http://<C2_SERVER>:<PORT>/book?isbn=` and registers with the server — see [Architecture & Communication Protocol](Architecture-%26-Communication-Protocol.html).
 
 ---
 
@@ -97,4 +96,4 @@ No installation needed; the binaries are self-contained. On first run the agent 
 | **No auto-update** | Binaries never self-update — redeploy manually after any code or config change |
 | **Version skew** | A binary built from an older commit may be incompatible with a newer server if routes or `KEY` changed |
 
-For capability details per binary, see [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.md), [Linux Clients (GUI & Headless)](Linux-Clients-%28GUI-%26-Headless%29.md), and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+For capability details per binary, see [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.html), [Linux Clients (GUI & Headless)](Linux-Clients-%28GUI-%26-Headless%29.html), and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).

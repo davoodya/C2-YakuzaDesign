@@ -2,8 +2,7 @@
 layout: default
 title: "Linux Clients (GUI & Headless)"
 ---
-
-Two Linux agent variants exist: `linux_client_gui.py` for desktop targets with a display, and `linux_client_headless.py` for servers and minimal installs without GUI libraries. Both share the same polling loop, identity scheme, and core command set as the Windows agent — see [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.md) for the full protocol walkthrough.
+Two Linux agent variants exist: `linux_client_gui.py` for desktop targets with a display, and `linux_client_headless.py` for servers and minimal installs without GUI libraries. Both share the same polling loop, identity scheme, and core command set as the Windows agent — see [Windows Client (win_client.py)](Windows-Client-%28win_client.py%29.html) for the full protocol walkthrough.
 
 ---
 
@@ -127,7 +126,7 @@ Note: `run_job`'s status message references Windows `tasklist`/`taskkill` comman
 | `screenshot_N.png` | GUI | `client screenshot` |
 | `*.zip` | Both | `client zip` |
 
-All artifacts land in the agent's CWD and must be exfiltrated with `client upload`. See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.md).
+All artifacts land in the agent's CWD and must be exfiltrated with `client upload`. See [Logging & Runtime Artifacts](Logging-%26-Runtime-Artifacts.html).
 
 ---
 
@@ -140,7 +139,7 @@ All artifacts land in the agent's CWD and must be exfiltrated with `client uploa
 | Clipboard | `xclip`, `xsel`, or `wl-clipboard` installed |
 | Remote typing / volume keys | Active desktop session |
 
-On a truly headless target, use `linux_client_headless.py` — the GUI variant will fail at import or runtime without a display. See [Getting Started & Deployment](Getting-Started-%26-Deployment.md) and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.md).
+On a truly headless target, use `linux_client_headless.py` — the GUI variant will fail at import or runtime without a display. See [Getting Started & Deployment](Getting-Started-%26-Deployment.html) and [Client Commands & Capabilities](Client-Commands-%26-Capabilities.html).
 
 ---
 
