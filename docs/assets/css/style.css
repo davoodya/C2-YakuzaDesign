@@ -157,14 +157,17 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
 .article th:last-child, .article td:last-child { border-right: 0; }
 .article tr:last-child td { border-bottom: 0; }
 .article th { background: var(--table-head); color: var(--text-strong); font-weight: 700; }
-.article code, .article kbd { padding: .16em .4em; border: 1px solid var(--border); border-radius: 5px; background: var(--code-bg); color: var(--pink); font: .88em var(--font-code); }
+/* Inline code must remain inline and must never inherit code-block sizing. */
+.article code:not(pre code) { display: inline; width: auto; min-width: 0; max-width: none; white-space: break-spaces; vertical-align: baseline; }
+.article kbd { display: inline; width: auto; padding: .16em .4em; border: 1px solid var(--border); border-radius: 5px; background: var(--code-bg); color: var(--pink); font: .88em var(--font-code); vertical-align: baseline; }
+.article code { padding: .16em .4em; border: 1px solid var(--border); border-radius: 5px; background: var(--code-bg); color: var(--pink); font: .88em var(--font-code); }
 /* Every ordinary Rouge/Jekyll code block shares the article's full available width.
    Height remains content-driven; long lines scroll horizontally instead of widening the block. */
 .article .highlighter-rouge, .article .highlight { display: block; width: 100%; min-width: 0; max-width: 100%; }
 .article .highlighter-rouge { margin: 1.4em 0 1.7em; }
 .article .highlight { margin: 0; }
 .article pre { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; max-height: none; margin: 0; padding: 17px 19px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--code-bg); color: var(--text); font: 12.5px/1.7 var(--font-code); tab-size: 4; white-space: pre; overflow-wrap: normal; word-break: normal; }
-.article pre code { display: block; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: pre; }
+.article pre code { display: block; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: pre; vertical-align: baseline; }
 .article .highlight .c, .article .highlight .ch, .article .highlight .cm, .article .highlight .cp, .article .highlight .cpf, .article .highlight .c1, .article .highlight .cs { color: var(--code-comment); font-style: italic; }
 .article .highlight .k, .article .highlight .kc, .article .highlight .kd, .article .highlight .kn, .article .highlight .kp, .article .highlight .kr, .article .highlight .kt, .article .highlight .o { color: var(--code-keyword); font-weight: 650; }
 .article .highlight .s, .article .highlight .sa, .article .highlight .sb, .article .highlight .sc, .article .highlight .dl, .article .highlight .sd, .article .highlight .s2, .article .highlight .se, .article .highlight .sh, .article .highlight .si, .article .highlight .sx, .article .highlight .sr, .article .highlight .s1, .article .highlight .ss { color: var(--code-string); }
