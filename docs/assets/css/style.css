@@ -189,38 +189,17 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
 .footer-bottom { min-height: 53px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding: 14px clamp(24px, 5vw, 68px); border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 52%, transparent); color: var(--faint); font-size: 10px; }
 .footer-bottom a { color: var(--muted); font-weight: 700; }
 
-/* Mermaid: preserve intrinsic SVG dimensions and scale down only when needed. */
-.article pre.mermaid {
-  display: block;
-  max-width: 100%;
-  margin: 1.6em 0 1.9em;
-  padding: 18px 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-soft);
-  color: var(--text);
-  text-align: center;
-  white-space: normal;
-  font-family: var(--font-ui);
-}
-.article pre.mermaid > svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-.article pre.mermaid-error {
-  max-height: 520px;
-  overflow: auto;
-  border-color: var(--red);
-  background: var(--code-bg);
-  color: var(--text);
-  text-align: left;
-  white-space: pre-wrap;
-  font-family: var(--font-code);
-}
+/* Mermaid: preserve Mermaid's intrinsic SVG dimensions; only constrain overflow on narrow screens. */
+.mermaid-wrap { min-width: 0; margin: 1.5em 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); }
+.mermaid-toolbar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--surface-raised); }
+.mermaid-toolbar::before { margin-right: auto; color: var(--muted); content: 'DIAGRAM VIEW'; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.mermaid-toolbar button { min-width: 32px; min-height: 30px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; }
+.mermaid-toolbar button:hover, .mermaid-toolbar button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.mermaid-canvas { min-width: 0; min-height: 100px; padding: 18px; overflow: hidden; text-align: center; }
+.mermaid-canvas .mermaid { display: block; width: 100%; margin: 0 auto; text-align: center; }
+.mermaid-canvas svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.mermaid-error { max-height: 520px; margin: 0; padding: 18px; overflow: auto; border: 1px solid var(--red); border-radius: 8px; background: var(--code-bg); color: var(--text); white-space: pre-wrap; }
+html[data-theme='dark'] .mermaid .label, html[data-theme='dark'] .mermaid text { fill: #dadada !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 1120px) {
@@ -255,7 +234,7 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
   .footer-main { grid-template-columns: 1fr; gap: 28px; }
   .footer-brand-column { grid-column: auto; }
   .footer-bottom { align-items: flex-start; flex-direction: column; }
-  .article pre.mermaid { padding: 12px 8px; }
+  .mermaid-canvas { padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
