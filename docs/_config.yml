@@ -14,7 +14,14 @@ plugins:
 relative_links:
   enabled: true
   collections: false
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
 exclude:
   - README.md
   - LICENSE
   - theme.css
+  - vendor

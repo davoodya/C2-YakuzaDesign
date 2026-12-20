@@ -1,0 +1,58 @@
+- label: Overview
+  links:
+    - title: Wiki Pages
+      url: /
+      match: /
+    - title: Home
+      url: /Home.html
+      match: Home.html
+    - title: Getting Started & Deployment
+      url: /Getting-Started-%26-Deployment.html
+      match: Getting-Started
+    - title: Architecture & Communication Protocol
+      url: /Architecture-%26-Communication-Protocol.html
+      match: Architecture-
+- label: C2 Server
+  links:
+    - title: Windows Server
+      url: /Windows-Server-%28c2_server.py%29.html
+      match: Windows-Server
+    - title: Linux Server
+      url: /Linux-Server-%28c2_server_linux.py%29.html
+      match: Linux-Server
+    - title: Operator Console & Sessions
+      url: /Operator-Console-%26-Session-Management.html
+      match: Operator-Console
+- label: Clients
+  links:
+    - title: Windows Client
+      url: /Windows-Client-%28win_client.py%29.html
+      match: Windows-Client
+    - title: Linux Clients
+      url: /Linux-Clients-%28GUI-%26-Headless%29.html
+      match: Linux-Clients
+    - title: Client Commands & Capabilities
+      url: /Client-Commands-%26-Capabilities.html
+      match: Client-Commands
+- label: Infrastructure
+  links:
+    - title: Configuration
+      url: /Configuration-%28settings.py%29.html
+      match: Configuration-
+    - title: Encryption
+      url: /Encryption-%28encryption.py%29.html
+      match: Encryption-
+    - title: Logging & Runtime Artifacts
+      url: /Logging-%26-Runtime-Artifacts.html
+      match: Logging-
+- label: Build & Reference
+  links:
+    - title: Compiled Binaries
+      url: /Compiled-Binaries-%28BuildVersions%29.html
+      match: Compiled-Binaries
+    - title: Helper Scripts
+      url: /Helper-Scripts-%28miscs%29.html
+      match: Helper-Scripts
+    - title: Glossary
+      url: /Glossary.html
+      match: Glossary

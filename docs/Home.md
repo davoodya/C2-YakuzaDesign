@@ -231,12 +231,13 @@ For details, see [Getting Started & Deployment](Getting-Started-%26-Deployment.h
 
 ---
 
+---
 
 ## Project Links & Developer
 
-Yakuza C2 is developed by [Davood Yahay (DavoodSec)](https://davoodya.ir/). Explore the [developer website](https://davoodya.ir/) for more security research and development projects, or visit the dedicated [C2 tool page](https://davoodya.ir/pages/tools/c2.html) for information about this project.
-
-- **Source code:** [Yakuza C2 on GitHub](https://github.com/davoodya/C2-YakuzaDesign)
-- **Developer:** [DavoodSec](https://davoodya.ir/)
+- **Developer:** [Davood Yahay (DavoodSec)](https://davoodya.ir)
+- **Project page:** [Yakuza C2](https://davoodya.ir/pages/tools/c2.html)
+- **Repository:** [davoodya/C2-YakuzaDesign](https://github.com/davoodya/C2-YakuzaDesign)
+- **GitHub:** [github.com/davoodya](https://github.com/davoodya)
 - **Telegram:** [@davoodhayah](https://t.me/davoodhayah)
 - **X:** [@davoodsec](https://x.com/davoodsec)

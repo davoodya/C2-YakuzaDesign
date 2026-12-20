@@ -5,8 +5,6 @@ title: "Wiki Pages"
 
 Browse the documentation by topic.
 
-Created by [Davood Yahay (DavoodSec)](https://davoodya.ir/), this documentation accompanies the [Yakuza C2 project](https://github.com/davoodya/C2-YakuzaDesign). Visit the [C2 tool project page](https://davoodya.ir/pages/tools/c2.html) for the project overview.
-
 - [Home](Home.html) — project introduction and overview.
 
 ### 1. Overview
@@ -34,3 +32,7 @@ Created by [Davood Yahay (DavoodSec)](https://davoodya.ir/), this documentation 
 
 ### 6. Reference
 - [Glossary](Glossary.html)
+
+---
+
+**Project resources:** [Official website](https://davoodya.ir) · [Yakuza C2 project page](https://davoodya.ir/pages/tools/c2.html) · [GitHub repository](https://github.com/davoodya/C2-YakuzaDesign)
