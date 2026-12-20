@@ -189,16 +189,38 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
 .footer-bottom { min-height: 53px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding: 14px clamp(24px, 5vw, 68px); border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 52%, transparent); color: var(--faint); font-size: 10px; }
 .footer-bottom a { color: var(--muted); font-weight: 700; }
 
-/* Mermaid: SVGs use a real responsive viewport and retain their natural viewBox. */
-.mermaid-wrap { min-width: 0; margin: 1.8em 0 2em; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 13px; background: var(--surface-soft); box-shadow: 0 8px 26px rgba(0,0,0,.08); }
-.mermaid-toolbar { min-height: 45px; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 7px 10px; border-bottom: 1px solid var(--border); background: var(--surface-raised); }
-.mermaid-toolbar::before { margin-right: auto; color: var(--muted); content: 'DIAGRAM VIEW'; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
-.mermaid-toolbar button { min-width: 34px; min-height: 30px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; }
-.mermaid-toolbar button:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.mermaid-canvas { position: relative; width: 100%; min-height: 300px; padding: 14px; overflow: hidden; background-color: var(--surface-soft); background-image: radial-gradient(var(--border-strong) .65px, transparent .65px); background-size: 18px 18px; }
-.mermaid-canvas > svg { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 auto; }
-.mermaid-canvas .edgeLabel, .mermaid-canvas .labelBkg { background: var(--surface-soft); }
-.mermaid-error { max-height: 520px; margin: 0; padding: 18px; overflow: auto; border: 1px solid var(--red); border-radius: 8px; background: var(--code-bg); color: var(--text); white-space: pre-wrap; }
+/* Mermaid: preserve intrinsic SVG dimensions and scale down only when needed. */
+.article pre.mermaid {
+  display: block;
+  max-width: 100%;
+  margin: 1.6em 0 1.9em;
+  padding: 18px 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  text-align: center;
+  white-space: normal;
+  font-family: var(--font-ui);
+}
+.article pre.mermaid > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.article pre.mermaid-error {
+  max-height: 520px;
+  overflow: auto;
+  border-color: var(--red);
+  background: var(--code-bg);
+  color: var(--text);
+  text-align: left;
+  white-space: pre-wrap;
+  font-family: var(--font-code);
+}
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 1120px) {
@@ -233,7 +255,7 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
   .footer-main { grid-template-columns: 1fr; gap: 28px; }
   .footer-brand-column { grid-column: auto; }
   .footer-bottom { align-items: flex-start; flex-direction: column; }
-  .mermaid-canvas { padding: 8px; min-height: 260px; }
+  .article pre.mermaid { padding: 12px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

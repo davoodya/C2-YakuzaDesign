@@ -1,5 +1,3 @@
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
 const article = document.getElementById('article');
 const toc = document.getElementById('toc');
 const slugify = (value) => value.toLowerCase().trim().replace(/[`'"“”]/g, '').replace(/[^\p{L}\p{N}\-_ ]/gu, '').replace(/\s+/g, '-');
@@ -41,22 +39,48 @@ if (article && toc) {
   }
 }
 
-const themeName = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
-const diagramNodes = [];
-let renderSequence = 0;
+/*
+ * Mermaid is deliberately loaded only on pages that contain Mermaid fences,
+ * and each diagram is rendered shortly before it enters the viewport.
+ * The SVG keeps Mermaid's intrinsic width, height and viewBox; CSS only caps
+ * its width to the article column, matching normal Markdown/GitHub behaviour.
+ */
+const diagramElements = [];
+const renderedDiagrams = new Set();
+let mermaidModulePromise;
+let renderQueue = Promise.resolve();
+let activeTheme = null;
 
-function initializeMermaid() {
-  const light = themeName() === 'default';
-  mermaid.initialize({
+function prepareDiagrams() {
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid, pre > code.lang-mermaid')];
+  blocks.forEach((code) => {
+    const pre = code.parentElement;
+    const source = code.textContent.trim();
+    pre.replaceChildren(document.createTextNode(source));
+    pre.className = 'mermaid';
+    pre.setAttribute('role', 'img');
+    pre.setAttribute('aria-label', 'Mermaid diagram');
+    pre.dataset.mermaidSource = source;
+    diagramElements.push(pre);
+  });
+}
+
+function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark';
+}
+
+function mermaidConfig(theme) {
+  const light = theme === 'default';
+  return {
     startOnLoad: false,
     securityLevel: 'strict',
-    theme: light ? 'default' : 'dark',
+    theme,
     fontFamily: 'Inter, system-ui, sans-serif',
-    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis', padding: 20 },
-    sequence: { useMaxWidth: false, diagramMarginX: 24, diagramMarginY: 24 },
-    gantt: { useMaxWidth: false },
-    journey: { useMaxWidth: false },
-    mindmap: { useMaxWidth: false },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true },
+    gantt: { useMaxWidth: true },
+    journey: { useMaxWidth: true },
+    mindmap: { useMaxWidth: true },
     themeVariables: light ? {
       fontFamily: 'Inter, system-ui, sans-serif',
       primaryColor: '#eaf2ff', primaryTextColor: '#202a38', primaryBorderColor: '#6c98d5',
@@ -70,147 +94,84 @@ function initializeMermaid() {
       background: '#20252c', mainBkg: '#26384f', nodeBorder: '#70a5f5', clusterBkg: '#252d38',
       titleColor: '#edf2fa', edgeLabelBackground: '#20252c'
     }
-  });
+  };
 }
 
-function makeToolbar(wrapper, panState) {
-  const toolbar = document.createElement('div');
-  toolbar.className = 'mermaid-toolbar';
-  toolbar.setAttribute('role', 'toolbar');
-  toolbar.setAttribute('aria-label', 'Diagram controls');
-  const controls = [
-    ['＋', 'Zoom in', () => panState.instance?.zoomIn()],
-    ['－', 'Zoom out', () => panState.instance?.zoomOut()],
-    ['Fit', 'Fit diagram to view', () => { panState.instance?.fit(); panState.instance?.center(); }],
-    ['↺', 'Reset zoom', () => { panState.instance?.resetZoom(); panState.instance?.fit(); panState.instance?.center(); }]
-  ];
-  controls.forEach(([label, title, action]) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.title = title;
-    button.setAttribute('aria-label', title);
-    button.addEventListener('click', action);
-    toolbar.append(button);
-  });
-  wrapper.append(toolbar);
-}
-
-function getViewBox(svg) {
-  const raw = svg.getAttribute('viewBox');
-  if (raw) {
-    const values = raw.trim().split(/[ ,]+/).map(Number);
-    if (values.length === 4 && values.every(Number.isFinite) && values[2] > 0 && values[3] > 0) return values;
+async function getMermaid() {
+  if (!mermaidModulePromise) {
+    // Mermaid v12's ESM CDN build loads diagram-type chunks on demand.
+    mermaidModulePromise = import('https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs');
   }
-  const width = parseFloat(svg.getAttribute('width')) || 900;
-  const height = parseFloat(svg.getAttribute('height')) || 520;
-  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  return [0, 0, width, height];
+  return mermaidModulePromise;
 }
 
-function sizeDiagram(wrapper, svg) {
-  const canvas = wrapper.querySelector('.mermaid-canvas');
-  const [, , viewWidth, viewHeight] = getViewBox(svg);
-  const ratio = viewWidth / viewHeight;
-  const availableWidth = Math.max(280, canvas.clientWidth || wrapper.clientWidth || 900);
-  // Height follows the SVG's real aspect ratio. The bounds keep tall graphs usable
-  // while preventing wide graphs from creating an enormous empty viewport.
-  const targetHeight = Math.min(820, Math.max(300, availableWidth / ratio));
-  canvas.style.height = `${Math.round(targetHeight)}px`;
-  svg.setAttribute('width', '100%');
-  svg.setAttribute('height', '100%');
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  svg.style.width = '100%';
-  svg.style.height = '100%';
-  svg.style.maxWidth = 'none';
-  svg.style.display = 'block';
-}
-
-async function renderOne(entry) {
-  const { wrapper, source, panState } = entry;
-  panState.instance?.destroy();
-  panState.instance = null;
-  const canvas = wrapper.querySelector('.mermaid-canvas');
-  canvas.replaceChildren();
-  const id = `docs-mermaid-${++renderSequence}`;
+async function renderBatch(elements) {
+  if (!elements.length) return;
   try {
-    const result = await mermaid.render(id, source);
-    canvas.innerHTML = result.svg;
-    if (typeof result.bindFunctions === 'function') result.bindFunctions(canvas);
-    const svg = canvas.querySelector('svg');
-    if (!svg) throw new Error('Mermaid returned no SVG element.');
-    sizeDiagram(wrapper, svg);
-    if (window.svgPanZoom) {
-      panState.instance = window.svgPanZoom(svg, {
-        zoomEnabled: true,
-        panEnabled: true,
-        controlIconsEnabled: false,
-        fit: true,
-        center: true,
-        contain: true,
-        minZoom: 0.15,
-        maxZoom: 10,
-        zoomScaleSensitivity: 0.3
+    const mermaid = await getMermaid();
+    const theme = currentTheme();
+    if (activeTheme !== theme) {
+      mermaid.default.initialize(mermaidConfig(theme));
+      activeTheme = theme;
+    }
+    await mermaid.default.run({ nodes: elements, suppressErrors: true });
+    elements.forEach((element) => renderedDiagrams.add(element));
+
+    // If the user switched themes while Mermaid was rendering, immediately
+    // render this batch once more with the latest theme instead of leaving a
+    // stale light/dark SVG on screen.
+    if (currentTheme() !== theme) {
+      elements.forEach((element) => {
+        element.removeAttribute('data-processed');
+        element.textContent = element.dataset.mermaidSource || '';
       });
-      requestAnimationFrame(() => {
-        panState.instance?.resize();
-        panState.instance?.fit();
-        panState.instance?.center();
-      });
+      activeTheme = null;
+      await renderBatch(elements);
     }
   } catch (error) {
     console.error('Mermaid rendering failed:', error);
-    const fallback = document.createElement('pre');
-    fallback.className = 'mermaid-error';
-    fallback.textContent = `Unable to render this Mermaid diagram.\n\n${error.message}\n\n${source}`;
-    canvas.replaceChildren(fallback);
-    canvas.style.height = 'auto';
+    elements.forEach((element) => {
+      element.classList.add('mermaid-error');
+      element.setAttribute('role', 'group');
+      element.setAttribute('aria-label', 'Mermaid source; rendering failed');
+    });
   }
 }
 
-function prepareDiagrams() {
-  const blocks = [...document.querySelectorAll('pre > code.language-mermaid, pre > code.lang-mermaid')];
-  blocks.forEach((code) => {
-    const pre = code.parentElement;
-    const wrapper = document.createElement('section');
-    wrapper.className = 'mermaid-wrap';
-    wrapper.setAttribute('aria-label', 'Mermaid diagram');
-    const panState = { instance: null };
-    makeToolbar(wrapper, panState);
-    const canvas = document.createElement('div');
-    canvas.className = 'mermaid-canvas';
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Rendered diagram; use the controls to zoom and pan');
-    wrapper.append(canvas);
-    pre.replaceWith(wrapper);
-    diagramNodes.push({ wrapper, source: code.textContent.trim(), panState });
-  });
+function queueRender(elements) {
+  if (!elements.length) return;
+  renderQueue = renderQueue.then(() => renderBatch(elements));
 }
 
-async function renderAllDiagrams() {
-  if (!diagramNodes.length) return;
-  initializeMermaid();
-  // Render sequentially to avoid Mermaid ID collisions and layout races on pages
-  // containing several large diagrams.
-  for (const entry of diagramNodes) await renderOne(entry);
+function observeDiagrams() {
+  if (!diagramElements.length) return;
+  if (!('IntersectionObserver' in window)) {
+    queueRender(diagramElements);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    const ready = entries
+      .filter((entry) => entry.isIntersecting)
+      .map((entry) => entry.target);
+    ready.forEach((element) => observer.unobserve(element));
+    queueRender(ready);
+  }, { rootMargin: '500px 0px', threshold: 0 });
+
+  diagramElements.forEach((element) => observer.observe(element));
 }
 
 prepareDiagrams();
-renderAllDiagrams();
-document.addEventListener('docs:themechange', () => renderAllDiagrams());
+observeDiagrams();
 
-// Re-fit each diagram when its container changes width (responsive layout/sidebar).
-if ('ResizeObserver' in window && diagramNodes.length) {
-  const resizeObserver = new ResizeObserver((entries) => {
-    entries.forEach(({ target }) => {
-      const entry = diagramNodes.find((item) => item.wrapper === target);
-      const svg = target.querySelector('svg');
-      if (!entry || !svg || !entry.panState.instance) return;
-      sizeDiagram(target, svg);
-      entry.panState.instance.resize();
-      entry.panState.instance.fit();
-      entry.panState.instance.center();
-    });
+document.addEventListener('docs:themechange', () => {
+  if (!renderedDiagrams.size) return;
+  const elements = [...renderedDiagrams];
+  elements.forEach((element) => {
+    element.removeAttribute('data-processed');
+    element.classList.remove('mermaid-error');
+    element.textContent = element.dataset.mermaidSource || '';
   });
-  diagramNodes.forEach(({ wrapper }) => resizeObserver.observe(wrapper));
-}
+  activeTheme = null;
+  queueRender(elements);
+});
