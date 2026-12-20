@@ -1,0 +1,18 @@
+# Project-specific values. Edit this file when reusing the documentation template.
+name: Yakuza C2
+short_name: Yakuza C2
+mark: Y
+docs_label: Docs
+repository_url: https://github.com/davoodya/C2-YakuzaDesign
+website: https://davoodya.ir
+project_page: https://davoodya.ir/pages/tools/c2.html
+links:
+  - title: Project website
+    url: https://davoodya.ir
+  - title: Project overview
+    url: https://davoodya.ir/pages/tools/c2.html
+  - title: Source repository
+    url: https://github.com/davoodya/C2-YakuzaDesign
+  - title: Documentation home
+    url: /
+    relative: true

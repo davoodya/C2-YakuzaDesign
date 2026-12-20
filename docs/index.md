@@ -35,4 +35,8 @@ Browse the documentation by topic.
 
 ---
 
-**Project resources:** [Official website](https://davoodya.ir) · [Yakuza C2 project page](https://davoodya.ir/pages/tools/c2.html) · [GitHub repository](https://github.com/davoodya/C2-YakuzaDesign)
+{% assign project = site.data.project %}
+
+### Project resources
+
+{% if project.website %}[Official website]({{ project.website }}) · {% endif %}{% if project.project_page %}[Project overview]({{ project.project_page }}) · {% endif %}{% if project.repository_url %}[Source repository]({{ project.repository_url }}){% endif %}

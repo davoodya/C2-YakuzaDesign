@@ -1,0 +1,27 @@
+# Maintainer identity and contact links. Keep separate from project.yml for reuse.
+name: Davood Yahay
+handle: DavoodSec
+mark: D
+website: https://davoodya.ir
+website_label: davoodya.ir
+bio: Security research, development, and technical documentation.
+socials:
+  - name: GitHub
+    icon: github
+    url: https://github.com/davoodya
+  - name: Telegram
+    icon: telegram
+    url: https://t.me/davoodyahay
+  - name: X
+    icon: x
+    url: https://x.com/davoodsec
+  - name: Instagram
+    icon: instagram
+    url: https://instagram.com/davoodsec
+  - name: YouTube
+    icon: youtube
+    url: https://youtube.com/@davoodsec
+emails:
+  - davoodyahay@gmail.com
+  - davoodya40@gmail.com
+  - support@davoodya.ir
