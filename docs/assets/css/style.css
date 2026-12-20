@@ -158,19 +158,12 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
 .article tr:last-child td { border-bottom: 0; }
 .article th { background: var(--table-head); color: var(--text-strong); font-weight: 700; }
 .article code, .article kbd { padding: .16em .4em; border: 1px solid var(--border); border-radius: 5px; background: var(--code-bg); color: var(--pink); font: .88em var(--font-code); }
-/* Every ordinary Rouge/Jekyll code block shares the article's full available width.
-   Height remains content-driven; long lines scroll horizontally instead of widening the block. */
-/* Only block-level Rouge wrappers are full-width. Kramdown may mark inline
-   <code> elements with the same highlighter-rouge class, so do not target the
-   class without its block element context. */
-.article div.highlighter-rouge, .article div.highlight { display: block; width: 100%; min-width: 0; max-width: 100%; }
-.article div.highlighter-rouge { margin: 1.4em 0 1.7em; }
-.article div.highlight { margin: 0; }
-/* Inline Markdown code stays inline and sizes to its own text, including when
-   Rouge adds its highlighter-rouge class to the <code> element. */
-.article code, .article code.highlighter-rouge { display: inline; width: auto; min-width: 0; max-width: none; white-space: break-spaces; overflow-wrap: anywhere; vertical-align: baseline; }
-.article pre { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; max-height: none; margin: 0; padding: 17px 19px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--code-bg); color: var(--text); font: 12.5px/1.7 var(--font-code); tab-size: 4; white-space: pre; overflow-wrap: normal; word-break: normal; }
-.article pre code { display: block; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: pre; }
+/* Rouge/Jekyll wrappers and code blocks size to their content, capped by the article width. */
+.article .highlighter-rouge, .article .highlight { width: fit-content; max-width: 100%; min-width: 0; }
+.article .highlighter-rouge { margin: 1.4em 0 1.7em; }
+.article .highlight { margin: 0; }
+.article pre { display: block; width: fit-content; min-width: 0; max-width: 100%; max-height: none; margin: 0; padding: 17px 19px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--code-bg); color: var(--text); font: 12.5px/1.7 var(--font-code); tab-size: 4; white-space: pre; overflow-wrap: normal; word-break: normal; }
+.article pre code { display: block; width: max-content; max-width: none; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: pre; }
 .article .highlight .c, .article .highlight .ch, .article .highlight .cm, .article .highlight .cp, .article .highlight .cpf, .article .highlight .c1, .article .highlight .cs { color: var(--code-comment); font-style: italic; }
 .article .highlight .k, .article .highlight .kc, .article .highlight .kd, .article .highlight .kn, .article .highlight .kp, .article .highlight .kr, .article .highlight .kt, .article .highlight .o { color: var(--code-keyword); font-weight: 650; }
 .article .highlight .s, .article .highlight .sa, .article .highlight .sb, .article .highlight .sc, .article .highlight .dl, .article .highlight .sd, .article .highlight .s2, .article .highlight .se, .article .highlight .sh, .article .highlight .si, .article .highlight .sx, .article .highlight .sr, .article .highlight .s1, .article .highlight .ss { color: var(--code-string); }
@@ -215,18 +208,16 @@ html[data-theme='light'] .theme-icon-moon { display: none; }
 .footer-bottom { min-height: 53px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding: 14px clamp(24px, 5vw, 68px); border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 52%, transparent); color: var(--faint); font-size: 10px; }
 .footer-bottom a { color: var(--muted); font-weight: 700; }
 
-/* Mermaid has its own responsive SVG layout and does not share Rouge code-block rules. */
-.mermaid-wrap { display: block; width: 100%; max-width: 100%; min-width: 0; margin: 1.5em 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); }
+/* Mermaid is styled independently from Rouge code blocks. The canvas height is content-driven. */
+.mermaid-wrap { width: 100%; max-width: 100%; min-width: 0; margin: 1.5em 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); }
 .mermaid-toolbar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--surface-raised); }
 .mermaid-toolbar::before { margin-right: auto; color: var(--muted); content: 'DIAGRAM VIEW'; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
 .mermaid-toolbar button { min-width: 32px; min-height: 30px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; }
 .mermaid-toolbar button:hover, .mermaid-toolbar button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.mermaid-canvas { display: block; width: 100%; min-width: 0; min-height: 0; padding: clamp(8px, 1.4vw, 18px); overflow: auto; text-align: center; }
-.mermaid-canvas .mermaid { display: block; width: 100%; min-width: 0; max-width: 100%; margin: 0 auto; text-align: center; }
-.mermaid-canvas .mermaid > svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; touch-action: none; }
-.mermaid-canvas .mermaid > svg.pan-enabled { cursor: grab; }
-.mermaid-canvas .mermaid > svg.pan-enabled:active { cursor: grabbing; }
-.mermaid-error { width: 100%; max-width: 100%; max-height: none; margin: 0; padding: 18px; overflow: auto; border: 1px solid var(--red); border-radius: 8px; background: var(--code-bg); color: var(--text); font: 12.5px/1.7 var(--font-code); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mermaid-canvas { display: block; width: 100%; min-width: 0; min-height: 0; padding: clamp(8px, 1.4vw, 18px); overflow: hidden; text-align: center; }
+.mermaid-canvas .mermaid { display: block; min-width: 0; max-width: 100%; margin: 0 auto; text-align: center; }
+.mermaid-canvas .mermaid > svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; overflow: visible; }
+.mermaid-error { width: fit-content; max-width: 100%; max-height: none; margin: 0; padding: 18px; overflow: auto; border: 1px solid var(--red); border-radius: 8px; background: var(--code-bg); color: var(--text); font: 12.5px/1.7 var(--font-code); text-align: left; white-space: pre; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 1120px) {
